@@ -234,11 +234,11 @@ footer a{color:#fff}
 
 <nav class="jump" aria-label="Open the full pages in Canvas">
   <div class="wrap">
-    <a href="https://redlands.instructure.com/courses/9979/pages/what-you-told-us?module_item_id=771095" target="_top"><i>01</i>Survey results</a>
-    <a href="https://redlands.instructure.com/courses/9979/pages/what-you-told-us?module_item_id=771095" target="_top"><i>01</i>What we're doing</a>
-    <a href="https://redlands.instructure.com/courses/9979/pages/what-you-told-us?module_item_id=771095" target="_top"><i>01</i>Timeline</a>
-    <a href="https://redlands.instructure.com/courses/9979/pages/finals-support-and-spring-2027-workshops?module_item_id=787468" target="_top"><i>02</i>Finals tools</a>
-    <a href="https://redlands.instructure.com/courses/9979/pages/finals-support-and-spring-2027-workshops?module_item_id=787468" target="_top"><i>02</i>January workshops</a>
+    <a href="https://redlands.instructure.com/courses/9979/pages/what-you-told-us?module_item_id=771095" target="_top" data-jump="survey:who"><i>01</i>Survey results</a>
+    <a href="https://redlands.instructure.com/courses/9979/pages/what-you-told-us?module_item_id=771095" target="_top" data-jump="survey:support"><i>01</i>What we're doing</a>
+    <a href="https://redlands.instructure.com/courses/9979/pages/what-you-told-us?module_item_id=771095" target="_top" data-jump="survey:timeline"><i>01</i>Timeline</a>
+    <a href="https://redlands.instructure.com/courses/9979/pages/finals-support-and-spring-2027-workshops?module_item_id=787468" target="_top" data-jump="finals:finals"><i>02</i>Finals tools</a>
+    <a href="https://redlands.instructure.com/courses/9979/pages/finals-support-and-spring-2027-workshops?module_item_id=787468" target="_top" data-jump="finals:sessions"><i>02</i>January workshops</a>
   </div>
 </nav>
 
@@ -343,7 +343,7 @@ const THEMES = [
   ['t-files','Files and new terms','Visibility and rollover',3,'3 comments'],
   ['t-inbox','Inbox and updates','Messaging and release notes',5,'Several comments']
 ];
-$('#themeGrid').innerHTML = THEMES.map(([id,t,d,n,lbl],i) => `<a class="theme" href="${SURVEY}" target="_top"><span class="tn">${String(i+1).padStart(2,'0')}</span><b>${t}</b><small>${d}</small><span class="cnt">${lbl}</span><span class="bar"><i style="--w:${Math.round(n/19*100)}%"></i></span></a>`).join('');
+$('#themeGrid').innerHTML = THEMES.map(([id,t,d,n,lbl],i) => `<a class="theme" href="${SURVEY}" target="_top" data-jump="survey:${id}"><span class="tn">${String(i+1).padStart(2,'0')}</span><b>${t}</b><small>${d}</small><span class="cnt">${lbl}</span><span class="bar"><i style="--w:${Math.round(n/19*100)}%"></i></span></a>`).join('');
 
 /* January schedule */
 const EV = 'https://myredlandsapps.redlands.edu/events/Event/';
@@ -371,6 +371,9 @@ if (!reduce) document.querySelectorAll('.door').forEach(c => {
   c.addEventListener('pointerleave', () => { c.style.transform=''; });
 });
 document.addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest('.theme'); if (!c) return; const r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+
+/* leave a note so the Canvas page's embedded GitHub page opens at the right section */
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-jump]'); if (!a) return; const [p,id] = a.dataset.jump.split(':'); try { localStorage.setItem('rlJump', JSON.stringify({p, id, t: Date.now()})); } catch (err) {} });
 
 /* count-up */
 const countUp = el => { const end=+el.dataset.count, suf=el.dataset.suffix||'', t0=performance.now(); const st=t=>{const p=Math.min(1,(t-t0)/1200); el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf; if(p<1) requestAnimationFrame(st)}; requestAnimationFrame(st); };
