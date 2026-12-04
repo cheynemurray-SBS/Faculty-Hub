@@ -212,13 +212,13 @@ footer a{color:#fff}
     <h1 id="h1">Close out fall, start spring ready</h1>
     <p class="lede">Two things to know this month: what you told us in the Canvas Reflection Survey and what we're doing about it, plus tools for finals and our January workshops. Start wherever matters most to you.</p>
     <div class="doors">
-      <a class="door" href="#survey">
+      <a class="door" href="https://redlands.instructure.com/courses/9979/pages/what-you-told-us?module_item_id=771095" target="_top">
         <span class="n" aria-hidden="true">01</span>
         <span class="tag">Canvas Reflection Survey</span>
         <h3>You told us. Here's what we're doing.</h3>
         <div class="big"><b data-count="89" data-suffix="%">89%</b><span>agree Canvas meets the needs of their teaching</span></div>
         <p>Results from 90 faculty, the themes you raised, and when you'll see changes.</p>
-        <span class="go">See the results <span aria-hidden="true">↓</span></span>
+        <span class="go">Open the full results in Canvas <span aria-hidden="true">→</span></span>
       </a>
       <a class="door" href="#spring">
         <span class="n" aria-hidden="true">02</span>
@@ -276,7 +276,7 @@ footer a{color:#fff}
       <li><span class="dot">Ongoing</span><h4>All year</h4><ul><li>Course design consultations and templates</li><li>Feature requests submitted to Instructure</li><li>Progress posted each term</li></ul></li>
     </ol>
     <div class="ctas">
-      <a class="more" href="https://redlands.instructure.com/courses/9979/pages/what-you-told-us?module_item_id=771095" target="_blank" rel="noopener">Read the full results in Canvas <span aria-hidden="true">→</span></a>
+      <a class="more" href="https://redlands.instructure.com/courses/9979/pages/what-you-told-us?module_item_id=771095" target="_top">Read the full results in Canvas <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -343,7 +343,7 @@ const THEMES = [
   ['t-files','Files and new terms','Visibility and rollover',3,'3 comments'],
   ['t-inbox','Inbox and updates','Messaging and release notes',5,'Several comments']
 ];
-$('#themeGrid').innerHTML = THEMES.map(([id,t,d,n,lbl],i) => `<a class="theme" href="${SURVEY}" target="_blank" rel="noopener"><span class="tn">${String(i+1).padStart(2,'0')}</span><b>${t}</b><small>${d}</small><span class="cnt">${lbl}</span><span class="bar"><i style="--w:${Math.round(n/19*100)}%"></i></span></a>`).join('');
+$('#themeGrid').innerHTML = THEMES.map(([id,t,d,n,lbl],i) => `<a class="theme" href="${SURVEY}" target="_top"><span class="tn">${String(i+1).padStart(2,'0')}</span><b>${t}</b><small>${d}</small><span class="cnt">${lbl}</span><span class="bar"><i style="--w:${Math.round(n/19*100)}%"></i></span></a>`).join('');
 
 /* January schedule */
 const EV = 'https://myredlandsapps.redlands.edu/events/Event/';
@@ -390,4 +390,5 @@ addEventListener('scroll', onScroll, {passive:true}); onScroll();
 }
 </script>
 </body>
+</html>
 </html>
