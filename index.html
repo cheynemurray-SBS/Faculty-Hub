@@ -220,25 +220,25 @@ footer a{color:#fff}
         <p>Results from 90 faculty, the themes you raised, and when you'll see changes.</p>
         <span class="go">Open the full results in Canvas <span aria-hidden="true">→</span></span>
       </a>
-      <a class="door" href="#spring">
+      <a class="door" href="https://redlands.instructure.com/courses/9979/pages/finals-support-and-spring-2027-workshops?module_item_id=787468" target="_top">
         <span class="n" aria-hidden="true">02</span>
         <span class="tag">Finals and spring</span>
         <h3>Finish the term. Start spring ready.</h3>
         <div class="big"><b data-count="9">9</b><span>live January workshops, plus grading tools for finals</span></div>
         <p>Gradebook and Colleague guides, one-on-one help, and every session with its Register link.</p>
-        <span class="go">See tools and workshops <span aria-hidden="true">↓</span></span>
+        <span class="go">Open finals and workshops in Canvas <span aria-hidden="true">→</span></span>
       </a>
     </div>
   </div>
 </section>
 
-<nav class="jump" aria-label="Jump to a section">
+<nav class="jump" aria-label="Open the full pages in Canvas">
   <div class="wrap">
-    <a href="#survey"><i>01</i>Survey results</a>
-    <a href="#themes"><i>01</i>What we're doing</a>
-    <a href="#when"><i>01</i>Timeline</a>
-    <a href="#finals"><i>02</i>Finals tools</a>
-    <a href="#workshops"><i>02</i>January workshops</a>
+    <a href="https://redlands.instructure.com/courses/9979/pages/what-you-told-us?module_item_id=771095" target="_top"><i>01</i>Survey results</a>
+    <a href="https://redlands.instructure.com/courses/9979/pages/what-you-told-us?module_item_id=771095" target="_top"><i>01</i>What we're doing</a>
+    <a href="https://redlands.instructure.com/courses/9979/pages/what-you-told-us?module_item_id=771095" target="_top"><i>01</i>Timeline</a>
+    <a href="https://redlands.instructure.com/courses/9979/pages/finals-support-and-spring-2027-workshops?module_item_id=787468" target="_top"><i>02</i>Finals tools</a>
+    <a href="https://redlands.instructure.com/courses/9979/pages/finals-support-and-spring-2027-workshops?module_item_id=787468" target="_top"><i>02</i>January workshops</a>
   </div>
 </nav>
 
@@ -307,7 +307,7 @@ footer a{color:#fff}
     <p class="subp">Live, one-hour sessions online. Each Register button opens that session's own registration page. All times are Pacific.</p>
     <div class="sched" id="sched"></div>
     <div class="ctas">
-      <a class="more" href="https://redlands.instructure.com/courses/9979/pages/finals-support-and-spring-2027-workshops?module_item_id=787468" target="_blank" rel="noopener">Open finals and workshops in Canvas <span aria-hidden="true">→</span></a>
+      <a class="more" href="https://redlands.instructure.com/courses/9979/pages/finals-support-and-spring-2027-workshops?module_item_id=787468" target="_top">Open finals and workshops in Canvas <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -382,13 +382,8 @@ if ('IntersectionObserver' in window){
   document.querySelectorAll('.reveal,#waffle,#themeGrid,#whenTl,#sched,.door,.stat').forEach(el => io.observe(el));
 } else { document.querySelectorAll('#waffle,#themeGrid,#whenTl,#sched').forEach(el => el.classList.add('in')); }
 
-/* highlight the jump link for the section in view */
-const links = [...document.querySelectorAll('.jump a')];
-const targets = links.map(a => document.querySelector(a.getAttribute('href')));
-const onScroll = () => { let cur = -1; targets.forEach((t,i) => { if (t && t.getBoundingClientRect().top < 140) cur = i; }); links.forEach((a,i) => a.classList.toggle('on', i===cur)); };
-addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
 }
 </script>
 </body>
-</html>
 </html>
